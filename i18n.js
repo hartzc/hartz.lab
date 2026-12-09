@@ -1,0 +1,201 @@
+/* =====================================================================
+   hartz.lab — traduções
+   O texto em português vem direto do HTML (é a fonte original).
+   Aqui ficam: as traduções em inglês e os textos usados só pelo JS.
+   Para alterar um texto em inglês, edite a chave correspondente abaixo.
+   ===================================================================== */
+window.HZ_I18N = {
+  pt: {
+    'meta.desc': 'Engenharia web de alto nível e estética impecável. Transformamos visitantes em clientes reais.',
+    'a11y.menuClose': 'Fechar menu',
+    'contact.copied': 'copiado!'
+  },
+
+  en: {
+    'meta.desc': 'High-end web engineering and impeccable aesthetics. We turn visitors into real customers.',
+
+    /* acessibilidade */
+    'a11y.home': 'hartz.lab — home',
+    'a11y.mainNav': 'Main',
+    'a11y.footerNav': 'Footer',
+    'a11y.lang': 'Switch language to Portuguese',
+    'a11y.theme': 'Toggle light/dark mode',
+    'a11y.menuOpen': 'Open menu',
+    'a11y.menuClose': 'Close menu',
+    'a11y.top': 'Back to top',
+
+    /* navegação e botões */
+    'nav.work': 'Work',
+    'nav.process': 'Process',
+    'nav.plans': 'Pricing',
+    'nav.about': 'About',
+    'nav.faq': 'FAQ',
+    'nav.contact': 'Contact',
+    'cta.talk': 'Talk to us',
+    'cta.plans': 'See pricing',
+    'cta.how': 'See how it works',
+    'cta.seePlans': 'Explore the plans',
+
+    /* hero */
+    'hero.pill': 'Now booking new projects',
+    'hero.aria': 'Building experiences that sell',
+    'hero.l1': 'Building',
+    'hero.words': 'experiences,presence,results,customers',
+    'hero.l3': 'that sell<span class="dot">.</span>',
+    'hero.sub': 'We turn visitors into <strong>real customers</strong> with custom websites that are fast and built to convert — and we take care of everything once they go live.',
+    'hero.scroll': 'Scroll to explore',
+    'hero.ring': 'Click-clack, ring-ring:',
+    'alt.persona': 'hartz.lab character waving',
+    'scene.hi': '&lt;Say hi!/&gt;',
+    'scene.create': 'Shall we build?',
+
+    /* faixas */
+    'band.custom': 'Custom websites',
+    'band.hosting': 'Hosting included',
+    'band.ssl': 'SSL &amp; security',
+    'band.wa': 'WhatsApp support',
+    'band.updates': 'Monthly updates',
+    'band.code': 'Code',
+    'band.craft': 'Craft',
+    'band.conversion': 'Conversion',
+    'band.results': 'Results',
+
+    /* comparativo */
+    'cmp.tag': 'A real comparison',
+    'cmp.title': 'Do the math: which one is <em>cheaper</em> in the first year?',
+    'cmp.agency': 'Traditional agency',
+    'cmp.buildOnly': 'build only',
+    'cmp.agencyRange': 'R$ 3,000 – 10,000',
+    'cmp.freeRange': 'R$ 1,500 – 4,000',
+    'cmp.wholeYear': 'the whole year · Base plan',
+    'cmp.note': 'R$ 80 sign-up fee + 12 × R$ 49 — with hosting, SSL, support and updates already included.',
+    'cmp.ref': 'Average market reference prices.',
+    'row.build': 'Build',
+    'row.hosting': 'Hosting',
+    'row.changes': 'Changes',
+    'row.security': 'Security &amp; backup',
+    'row.support': 'Support',
+    'row.updated': 'Up-to-date site',
+    'v.agencyBuild': 'R$ 3,000 to R$ 10,000',
+    'v.freeBuild': 'R$ 1,500 to R$ 4,000',
+    'v.usBuild': 'One-time R$ 80 sign-up fee',
+    'v.onYou': 'Up to you',
+    'v.includedF': 'Included',
+    'v.includedM': 'Included',
+    'v.billed': 'Billed separately',
+    'v.whenever': 'Whenever they show up',
+    'v.inPlan': 'Included in your plan',
+    'v.usuallyNot': 'Usually not',
+    'v.ssl': 'Included (SSL)',
+    'v.ticket': 'Ticket / email',
+    'v.uncertain': 'Uncertain',
+    'v.realPeople': 'WhatsApp with real people',
+    'v.payAgain': 'Pay again',
+
+    /* segmentos */
+    'seg.tag': 'For your business',
+    'seg.title': 'Made for people who want to <em>sell more</em>, not for people who want to understand websites',
+    'seg.n1': 'Clinics &amp; practices',
+    'seg.n2': 'Lawyers &amp; accountants',
+    'seg.n3': 'Restaurants &amp; delivery',
+    'seg.n4': 'Shops &amp; local retail',
+    'seg.n5': 'Salons &amp; beauty',
+    'seg.n6': 'Gyms &amp; personal trainers',
+    'seg.n7': 'Service providers',
+    'seg.n8': 'Real estate agencies &amp; brokers',
+    'seg.n9': 'Churches &amp; NGOs',
+    'seg.n10': 'Independent professionals',
+    'seg.lead': 'If you run a business and want to be found on Google, build credibility and get leads on WhatsApp, <strong>hartz.lab</strong> is for you.',
+
+    /* trabalhos */
+    'work.title': 'Projects that <em>sell.</em>',
+    'work.lead': 'From high-converting online stores to custom digital platforms. All in clean, fast code built to deliver results.',
+    'work.bgTitle': 'A complete digital storefront for a perfumery and online sales.',
+    'work.bgText': 'We designed and built the BG Parfums online store with a refined look, intuitive mobile browsing and a total focus on turning visitors into customers.',
+    'work.bgMetric': 'Responsive catalog and direct customer service',
+    'work.view': 'View project',
+    'work.arbKicker': 'Web platform · Arbor.IA · 2026',
+    'work.arbTitle': 'An interactive interface focused on clarity and visual impact.',
+    'work.arbText': 'A structured landing page with modern design, instant loading and a clear presentation of data and solutions. Arbor.IA was also named the standout project of the class by the professors!',
+    'work.ctaKicker': 'Your turn!',
+    'work.ctaTitle': 'The next standout project could be <em>your business.</em>',
+    'work.ctaText': 'Start with a one-time R$ 80 sign-up fee and get a custom professional website with direct WhatsApp support.',
+    'alt.bg': 'BG Parfums online store preview',
+    'alt.arb': 'Arbor.IA platform preview',
+
+    /* processo */
+    'proc.tag': 'How it works',
+    'proc.title': 'From the first “hi” to a live website in <em>4 steps</em>',
+    'proc.s1': 'Chat',
+    'proc.s1t': 'You tell us about your business and what you want to sell. No boring forms, no jargon.',
+    'proc.s2': 'Materials',
+    'proc.s2t': 'You send the basics: logo, photos, services and contact info. We take care of the strategic copy.',
+    'proc.s3': 'Build',
+    'proc.s3t': 'We deliver the first complete, tailor-made version of your site within <strong>7 business days</strong>.',
+    'proc.s4': 'Live &amp; cared for',
+    'proc.s4t': 'Hosting, SSL, WhatsApp support and monthly updates. Your site, always up to date.',
+
+    /* planos */
+    'plans.title': 'Choose the right setup for where your business is <em>right now</em>',
+    'plans.lead': 'Every plan includes a <strong>one-time R$ 80 sign-up fee</strong> for custom design and launch.',
+    'plans.t1': 'Getting started',
+    'plans.n1': 'Base Plan',
+    'plans.t2': 'Local growth',
+    'plans.n2': 'Essential Plan',
+    'plans.t3': 'Full setup',
+    'plans.n3': 'Presence Plan',
+    'plans.mo': '/mo',
+    'plans.fee': '+ R$ 80 sign-up (one-time fee)',
+    'plans.badge': 'Most popular',
+    'plans.b1': 'Start with Base',
+    'plans.b2': 'Choose Essential',
+    'plans.b3': 'Choose Presence',
+    'f.site1': '<strong>Custom professional website</strong> (up to 2 pages, built the way your business needs)',
+    'f.site2': '<strong>Custom professional website</strong> (up to 5 pages, to better organize services, catalog, gallery or links)',
+    'f.site3': '<strong>Custom professional website</strong> (unlimited pages, including room for promotions, campaigns and news)',
+    'f.wa': '<strong>Direct WhatsApp contact</strong> (with a ready-made message that makes orders and bookings easier)',
+    'f.host': '<strong>Fast hosting and security (SSL)</strong> included — your site online, hassle-free',
+    'f.support': '<strong>Direct WhatsApp support</strong> whenever you need help',
+    'f.maps': '<strong>Google Maps positioning and optimization</strong> (get found by people looking for your service nearby)',
+    'f.ch1': '<strong>1 simple change per month</strong> (swap text, prices or photos)',
+    'f.ch2': '<strong>Up to 3 full changes per month</strong> (new sections, extra pages, a new look, colors, fonts or photos)',
+    'f.ch3': '<strong>Up to 6 full changes per month</strong> (new pages, seasonal campaigns, design changes, copy and photos)',
+
+    /* sobre */
+    'about.pillars': 'Design, Code, Craft',
+    'about.text': '<span class="neon">hartz.lab</span> was born from an obsession with high-end web engineering and impeccable aesthetics. We don’t just make web pages; we design structured digital experiences with clean code, extreme performance and conversion-driven design.',
+    'scene.hello': 'class="Hello!"',
+    'scene.mission': '{mission: "convert"}',
+    'scene.unique': '&lt;Unique design/&gt;',
+
+    /* faq */
+    'faq.tag': 'Got questions?',
+    'faq.title': 'Frequently asked <em>questions</em>',
+    'faq.lead': 'Didn’t find what you were looking for? Send us a message — real people reply.',
+    'faq.q1': 'How long until my website is ready?',
+    'faq.a1': 'Once you send the basic info about your business (logo, photos, services and contacts), we deliver the first complete version of your site within <strong>7 business days</strong>.',
+    'faq.q2': 'What’s included in the sign-up fee and the monthly plan?',
+    'faq.a2': 'With a <strong>one-time R$ 80 sign-up fee</strong>, we build your custom professional website. The monthly fee (from R$ 49/month) already includes fast hosting, SSL security, direct WhatsApp support and monthly changes based on your plan.',
+    'faq.q3': 'Do I need to know programming or design?',
+    'faq.a3': 'Not at all. Just tell us about your business and what you want to sell; our team handles the whole structure, strategic copy, design and publishing.',
+    'faq.q4': 'What if I need to change prices, photos or text later?',
+    'faq.a4': 'Just send us a WhatsApp message with what you want to update. Every plan includes monthly changes (1 simple change on Base, up to 3 full changes on Essential and up to 6 full changes on Presence).',
+    'faq.q5': 'Is the domain (www.yourcompany.com) mine?',
+    'faq.a5': 'Yes. If you already have a registered domain, we connect it to your new site. If you don’t, we help you register it under your own name or company so the brand is always yours.',
+    'faq.q6': 'How does support work if I have any questions?',
+    'faq.a6': 'No bots or tickets that take days. You talk directly to our team on WhatsApp and get anything sorted out quickly.',
+
+    /* contato */
+    'contact.marquee': 'Let’s talk?',
+    'contact.title': 'Get in touch and take your website <em>off the drawing board.</em>',
+    'contact.text': 'Tell us about your business. We reply fast — and no bots.',
+    'contact.email': 'Send an email',
+    'contact.emailLabel': 'Email',
+    'contact.copy': 'copy',
+    'contact.copied': 'copied!',
+    'alt.team': 'hartz.lab team shaking hands',
+    'scene.talk': '&lt;Talk to us/&gt;',
+
+    'footer.copy': '© 2026 hartz.lab — All rights reserved'
+  }
+};

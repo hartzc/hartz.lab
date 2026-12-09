@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>hartz.lab</title>
+<meta name="description" content="Engenharia web de alto nível e estética impecável. Transformamos visitantes em clientes reais.">
+<meta name="theme-color" content="#ffffff">
+
+<link rel="icon" type="image/png" sizes="48x48" href="assets/img/favicon-48.png">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="canonical" href="https://hartzlab.vercel.app/">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="hartz.lab">
+<meta property="og:url" content="https://hartzlab.vercel.app/">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:title" content="hartz.lab — Construindo experiências">
+<meta property="og:description" content="Projetamos experiências digitais estruturadas com código limpo, performance extrema e design voltado para conversão.">
+<meta property="og:image" content="https://hartzlab.vercel.app/assets/img/logo.png">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="hartz.lab — Construindo experiências">
+<meta name="twitter:description" content="Projetamos experiências digitais estruturadas com código limpo, performance extrema e design voltado para conversão.">
+<meta name="twitter:image" content="https://hartzlab.vercel.app/assets/img/logo.png">
+
+<script>
+(function () {
+  var d = document.documentElement;
+  d.classList.add('js');
+  /* padrão: claro. A escolha do visitante vale só enquanto a aba estiver aberta. */
+  var t = null;
+  try { t = sessionStorage.getItem('hz-theme'); } catch (e) {}
+  if (t !== 'dark') t = 'light';
+  d.setAttribute('data-theme', t);
+
+  /* Rede de segurança: se o script principal falhar ou não carregar,
+     o site aparece mesmo assim (sem animações), em vez de ficar preso no loader. */
+  window.__hzFallback = function () {
+    if (window.__hzBooted) return;
+    window.__hzBooted = true;
+    d.classList.remove('js');
+    var l = document.querySelector('.loader');
+    if (l && l.parentNode) l.parentNode.removeChild(l);
+    if (document.body) { document.body.classList.remove('is-loading'); document.body.style.overflow = ''; }
+  };
+  window.addEventListener('error', function (e) {
+    var isScript = e && e.target && e.target.tagName === 'SCRIPT';
+    var isJsError = typeof ErrorEvent !== 'undefined' && e instanceof ErrorEvent;
+    if (isScript || isJsError) window.__hzFallback();
+  }, true);
+  setTimeout(window.__hzFallback, 9000);
+})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- PRELOADER -->
+<div class="loader" aria-hidden="true">
+ <div class="loader-inner">
+  <img src="assets/img/logo.webp" width="96" height="96" alt="">
+  <span class="loader-name">hartz<i>.</i>lab</span>
+  <span class="loader-count"><b>0</b>%</span>
+ </div>
+ <div class="loader-bar"><span></span></div>
+</div>
+
+<!-- PROGRESSO DE ROLAGEM -->
+<div class="progress" aria-hidden="true"><span></span></div>
+
+<!-- HEADER -->
+<header class="header">
+ <div class="wrap header-inner">
+  <a class="logo" href="#home" data-i18n-attr="aria-label:a11y.home" aria-label="hartz.lab — início">
+   <img src="assets/img/logo.webp" width="96" height="96" alt="">
+   <span>hartz<i>.</i>lab</span>
+  </a>
+  <nav class="nav" data-i18n-attr="aria-label:a11y.mainNav" aria-label="Principal">
+   <a href="#trabalhos" data-nav data-i18n="nav.work">Trabalhos</a>
+   <a href="#processo" data-nav data-i18n="nav.process">Processo</a>
+   <a href="#planos" data-nav data-i18n="nav.plans">Planos</a>
+   <a href="#sobre" data-nav data-i18n="nav.about">Sobre</a>
+   <a href="#duvidas" data-nav data-i18n="nav.faq">Dúvidas</a>
+  </nav>
+  <div class="header-right">
+   <div class="toggles">
+    <button class="lang-toggle" type="button" data-i18n-attr="aria-label:a11y.lang;title:a11y.lang" aria-label="Mudar idioma para inglês" title="Mudar idioma para inglês">
+     <span class="lang-thumb" aria-hidden="true"></span>
+     <span class="lang-opt" data-l="pt">PT</span>
+     <span class="lang-opt" data-l="en">EN</span>
+    </button>
+    <button class="theme-toggle" type="button" data-i18n-attr="aria-label:a11y.theme;title:a11y.theme" aria-label="Alternar modo claro/escuro" title="Alternar modo claro/escuro">
+     <svg class="ico-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+     <svg class="ico-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+    </button>
+   </div>
+   <a class="btn btn-ink btn-sm header-cta" href="#contato" data-magnetic>
+    <span class="btn-txt" data-i18n="cta.talk">Fale com a gente</span>
+    <span class="btn-ico"><svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+   </a>
+   <button class="burger" type="button" data-i18n-attr="aria-label:a11y.menuOpen" aria-label="Abrir menu" aria-expanded="false"><span></span><span></span></button>
+  </div>
+ </div>
+</header>
+
+<!-- MENU MOBILE -->
+<div class="mnav" aria-hidden="true">
+ <nav>
+  <a href="#trabalhos" data-i18n="nav.work">Trabalhos</a>
+  <a href="#processo" data-i18n="nav.process">Processo</a>
+  <a href="#planos" data-i18n="nav.plans">Planos</a>
+  <a href="#sobre" data-i18n="nav.about">Sobre</a>
+  <a href="#duvidas" data-i18n="nav.faq">Dúvidas</a>
+  <a href="#contato" data-i18n="nav.contact">Contato</a>
+ </nav>
+ <div class="mnav-foot">
+  <a href="mailto:hartzlab.digital@gmail.com">hartzlab.digital@gmail.com</a>
+  <a href="https://www.instagram.com/hartz.lab/" target="_blank" rel="noopener noreferrer">@hartz.lab</a>
+ </div>
+</div>
+
+<main>
+
+ <!-- ================= HERO ================= -->
+ <section class="hero" id="home">
+  <div class="hero-bg" aria-hidden="true">
+   <span class="hero-grid"></span>
+   <span class="hero-glow"></span>
+  </div>
+
+  <div class="wrap hero-inner">
+   <div class="hero-text">
+    <span class="pill hero-pill a-in" style="--d:.05s"><i class="pulse"></i> <span data-i18n="hero.pill">Agenda aberta para novos projetos</span></span>
+
+    <h1 class="hero-title" data-i18n-attr="aria-label:hero.aria" aria-label="Construindo experiências que vendem">
+     <span class="line" aria-hidden="true"><span class="a-line" style="--d:.15s" data-i18n="hero.l1">Construindo</span></span>
+     <span class="line" aria-hidden="true"><span class="a-line" style="--d:.28s"><span class="rotator" data-i18n-attr="data-words:hero.words" data-words="experiências,presença,resultados,clientes"><span class="rotator-word">experiências</span></span></span></span>
+     <span class="line" aria-hidden="true"><span class="a-line" style="--d:.41s" data-i18n="hero.l3">que vendem<span class="dot">.</span></span></span>
+    </h1>
+
+    <p class="hero-sub a-in" style="--d:.6s" data-i18n="hero.sub">Transformamos visitantes em <strong>clientes reais</strong> com sites sob medida, rápidos e pensados para conversão — e cuidamos de tudo depois que ele vai ao ar.</p>
+
+    <div class="hero-actions a-in" style="--d:.72s">
+     <a class="btn btn-red" href="#planos" data-magnetic>
+      <span class="btn-txt" data-i18n="cta.plans">Ver planos</span>
+      <span class="btn-ico"><svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+     </a>
+     <a class="btn btn-ghost btn-down" href="#comparativo" data-magnetic>
+      <span class="btn-txt" data-i18n="cta.how">Entenda como funciona</span>
+      <span class="btn-ico"><svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></span>
+     </a>
+    </div>
+   </div>
+
+   <div class="hero-scene a-scene" data-parallax>
+    <div class="layer" data-depth="10"><span class="disc"></span></div>
+    <div class="layer" data-depth="18">
+     <svg class="ring" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="49" pathLength="100"/></svg>
+    </div>
+    <div class="layer" data-depth="6">
+     <svg class="orbit" viewBox="0 0 200 200" aria-hidden="true"><ellipse cx="100" cy="100" rx="96" ry="34"/></svg>
+    </div>
+    <div class="layer layer-doll" data-depth="4">
+     <img class="doll" src="assets/img/persona2.webp" width="726" height="1300" fetchpriority="high" decoding="async" data-i18n-attr="alt:alt.persona" alt="Personagem da hartz.lab acenando">
+    </div>
+    <div class="layer" data-depth="26">
+     <span class="chip chip-a" data-i18n="scene.hi">&lt;Fala aí!/&gt;</span>
+    </div>
+    <div class="layer" data-depth="-16">
+     <span class="chip chip-b">{status: "ready"}</span>
+    </div>
+    <div class="layer" data-depth="32">
+     <span class="balloon balloon-a" data-i18n="scene.create">Bora criar?</span>
+    </div>
+    <div class="layer" data-depth="-22">
+     <span class="sticker sticker-a">✦</span>
+    </div>
+   </div>
+  </div>
+
+  <div class="wrap hero-foot a-in" style="--d:1s">
+   <span class="scroll-hint"><i></i> <span data-i18n="hero.scroll">Role para descobrir</span></span>
+   <div class="hero-contact">
+    <span data-i18n="hero.ring">Clic-clac, ring-ring:</span>
+    <a class="ulink" href="mailto:hartzlab.digital@gmail.com">hartzlab.digital@gmail.com</a>
+    <a class="ulink" href="https://www.instagram.com/hartz.lab/" target="_blank" rel="noopener noreferrer">@hartz.lab</a>
+   </div>
+  </div>
+ </section>
+
+ <!-- ================= MARQUEE ================= -->
+ <div class="bands" aria-hidden="true">
+  <div class="band band-red"><div class="band-track" data-marquee="1">
+   <span data-i18n="band.custom">Sites sob medida</span><i>✦</i><span data-i18n="band.hosting">Hospedagem inclusa</span><i>✦</i><span data-i18n="band.ssl">SSL e segurança</span><i>✦</i><span data-i18n="band.wa">Suporte no WhatsApp</span><i>✦</i><span>Google Maps</span><i>✦</i><span data-i18n="band.updates">Alterações mensais</span><i>✦</i>
+  </div></div>
+  <div class="band band-ink"><div class="band-track" data-marquee="-1">
+   <span>Design</span><i>●</i><span data-i18n="band.code">Código</span><i>●</i><span data-i18n="band.craft">Ofício</span><i>●</i><span data-i18n="band.conversion">Conversão</span><i>●</i><span>Performance</span><i>●</i><span data-i18n="band.results">Resultado</span><i>●</i>
+  </div></div>
+ </div>
+
+ <!-- ================= COMPARATIVO ================= -->
+ <section class="sec" id="comparativo">
+  <div class="wrap">
+   <div class="sec-head" data-reveal>
+    <span class="tag" data-i18n="cmp.tag">Comparativo real</span>
+    <h2 class="h2" data-i18n="cmp.title">Faça as contas: qual sai mais <em>barato</em> no primeiro ano?</h2>
+   </div>
+
+   <div class="cost" data-reveal>
+    <div class="cost-row">
+     <div class="cost-label"><b data-i18n="cmp.agency">Agência tradicional</b><span data-i18n="cmp.buildOnly">só a criação</span></div>
+     <div class="cost-bar"><span class="cost-fill" style="--w:100%"></span></div>
+     <div class="cost-val" data-i18n="cmp.agencyRange">R$ 3.000 – 10.000</div>
+    </div>
+    <div class="cost-row">
+     <div class="cost-label"><b>Freelancer</b><span data-i18n="cmp.buildOnly">só a criação</span></div>
+     <div class="cost-bar"><span class="cost-fill" style="--w:40%"></span></div>
+     <div class="cost-val" data-i18n="cmp.freeRange">R$ 1.500 – 4.000</div>
+    </div>
+    <div class="cost-row is-us">
+     <div class="cost-label"><b>hartz.lab</b><span data-i18n="cmp.wholeYear">o ano inteiro · plano Base</span></div>
+     <div class="cost-bar"><span class="cost-fill" style="--w:9%"></span></div>
+     <div class="cost-val">R$ <span data-count="668">668</span></div>
+    </div>
+    <p class="cost-note" data-i18n="cmp.note">R$ 80 de adesão + 12 × R$ 49 — com hospedagem, SSL, suporte e alterações já inclusos.</p>
+   </div>
+
+   <div class="table-card" data-reveal>
+    <table class="ctable">
+     <thead>
+      <tr>
+       <th scope="col"></th>
+       <th scope="col" data-i18n="cmp.agency">Agência tradicional</th>
+       <th scope="col">Freelancer</th>
+       <th scope="col" class="us">hartz.lab</th>
+      </tr>
+     </thead>
+     <tbody>
+      <tr><th scope="row" data-i18n="row.build">Criação</th><td data-i18n="v.agencyBuild">R$ 3.000 a R$ 10.000</td><td data-i18n="v.freeBuild">R$ 1.500 a R$ 4.000</td><td class="us" data-i18n="v.usBuild">Adesão única de R$ 80</td></tr>
+      <tr><th scope="row" data-i18n="row.hosting">Hospedagem</th><td data-i18n="v.onYou">Por sua conta</td><td data-i18n="v.onYou">Por sua conta</td><td class="us" data-i18n="v.includedF">Inclusa</td></tr>
+      <tr><th scope="row" data-i18n="row.changes">Alterações</th><td data-i18n="v.billed">Cobradas à parte</td><td data-i18n="v.whenever">Quando ele aparece</td><td class="us" data-i18n="v.inPlan">Inclusas no plano</td></tr>
+      <tr><th scope="row" data-i18n="row.security">Segurança e backup</th><td data-i18n="v.usuallyNot">Geralmente não</td><td data-i18n="v.usuallyNot">Geralmente não</td><td class="us" data-i18n="v.ssl">Inclusos (SSL)</td></tr>
+      <tr><th scope="row" data-i18n="row.support">Suporte</th><td data-i18n="v.ticket">Ticket / e-mail</td><td data-i18n="v.uncertain">Incerto</td><td class="us" data-i18n="v.realPeople">WhatsApp com gente de verdade</td></tr>
+      <tr><th scope="row" data-i18n="row.updated">Site atualizado</th><td data-i18n="v.payAgain">Pagando de novo</td><td data-i18n="v.payAgain">Pagando de novo</td><td class="us" data-i18n="v.includedM">Incluso</td></tr>
+     </tbody>
+    </table>
+   </div>
+
+   <div class="cmobile">
+    <div class="cm-card us" data-reveal>
+     <h3>hartz.lab</h3>
+     <dl>
+      <div><dt data-i18n="row.build">Criação</dt><dd data-i18n="v.usBuild">Adesão única de R$ 80</dd></div>
+      <div><dt data-i18n="row.hosting">Hospedagem</dt><dd data-i18n="v.includedF">Inclusa</dd></div>
+      <div><dt data-i18n="row.changes">Alterações</dt><dd data-i18n="v.inPlan">Inclusas no plano</dd></div>
+      <div><dt data-i18n="row.security">Segurança e backup</dt><dd data-i18n="v.ssl">Inclusos (SSL)</dd></div>
+      <div><dt data-i18n="row.support">Suporte</dt><dd data-i18n="v.realPeople">WhatsApp com gente de verdade</dd></div>
+      <div><dt data-i18n="row.updated">Site atualizado</dt><dd data-i18n="v.includedM">Incluso</dd></div>
+     </dl>
+    </div>
+    <div class="cm-card" data-reveal>
+     <h3 data-i18n="cmp.agency">Agência tradicional</h3>
+     <dl>
+      <div><dt data-i18n="row.build">Criação</dt><dd data-i18n="v.agencyBuild">R$ 3.000 a R$ 10.000</dd></div>
+      <div><dt data-i18n="row.hosting">Hospedagem</dt><dd data-i18n="v.onYou">Por sua conta</dd></div>
+      <div><dt data-i18n="row.changes">Alterações</dt><dd data-i18n="v.billed">Cobradas à parte</dd></div>
+      <div><dt data-i18n="row.security">Segurança e backup</dt><dd data-i18n="v.usuallyNot">Geralmente não</dd></div>
+      <div><dt data-i18n="row.support">Suporte</dt><dd data-i18n="v.ticket">Ticket / e-mail</dd></div>
+      <div><dt data-i18n="row.updated">Site atualizado</dt><dd data-i18n="v.payAgain">Pagando de novo</dd></div>
+     </dl>
+    </div>
+    <div class="cm-card" data-reveal>
+     <h3>Freelancer</h3>
+     <dl>
+      <div><dt data-i18n="row.build">Criação</dt><dd data-i18n="v.freeBuild">R$ 1.500 a R$ 4.000</dd></div>
+      <div><dt data-i18n="row.hosting">Hospedagem</dt><dd data-i18n="v.onYou">Por sua conta</dd></div>
+      <div><dt data-i18n="row.changes">Alterações</dt><dd data-i18n="v.whenever">Quando ele aparece</dd></div>
+      <div><dt data-i18n="row.security">Segurança e backup</dt><dd data-i18n="v.usuallyNot">Geralmente não</dd></div>
+      <div><dt data-i18n="row.support">Suporte</dt><dd data-i18n="v.uncertain">Incerto</dd></div>
+      <div><dt data-i18n="row.updated">Site atualizado</dt><dd data-i18n="v.payAgain">Pagando de novo</dd></div>
+     </dl>
+    </div>
+   </div>
+
+   <p class="small-note" data-i18n="cmp.ref">Valores de referência médios de mercado.</p>
+  </div>
+ </section>
+
+ <!-- ================= SEGMENTOS ================= -->
+ <section class="sec sec-soft" id="segmentos">
+  <div class="wrap">
+   <div class="sec-head" data-reveal>
+    <span class="tag" data-i18n="seg.tag">Para o seu negócio</span>
+    <h2 class="h2" data-i18n="seg.title">Feito para quem quer <em>vender mais</em>, não para quem quer entender de site</h2>
+   </div>
+
+   <div class="niches">
+    <div class="niche" data-reveal><svg viewBox="0 0 24 24"><path d="M4.8 2.3A.3.3 0 1 0 5 2H4a2 2 0 0 0-2 2v5a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6V4a2 2 0 0 0-2-2h-1a.2.2 0 1 0 .3.3"/><path d="M8 15v1a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6v-4"/><circle cx="20" cy="10" r="2"/></svg><span data-i18n="seg.n1">Clínicas e consultórios</span></div>
+    <div class="niche" data-reveal><svg viewBox="0 0 24 24"><path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="M7 21h10"/><path d="M12 3v18"/><path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/></svg><span data-i18n="seg.n2">Advogados e contadores</span></div>
+    <div class="niche" data-reveal><svg viewBox="0 0 24 24"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg><span data-i18n="seg.n3">Restaurantes e delivery</span></div>
+    <div class="niche" data-reveal><svg viewBox="0 0 24 24"><path d="m2 7 4.41-4.41A2 2 0 0 1 7.83 2h8.34a2 2 0 0 1 1.42.59L22 7"/><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><path d="M15 22v-4a2 2 0 0 0-2-2h-2a2 2 0 0 0-2 2v4"/><path d="M2 7h20"/><path d="M22 7v3a2 2 0 0 1-2 2a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 16 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 12 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 8 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 4 12a2 2 0 0 1-2-2V7"/></svg><span data-i18n="seg.n4">Lojas e comércio local</span></div>
+    <div class="niche" data-reveal><svg viewBox="0 0 24 24"><circle cx="6" cy="6" r="3"/><path d="M8.12 8.12 12 12"/><path d="M20 4 8.12 15.88"/><circle cx="6" cy="18" r="3"/><path d="M14.8 14.8 20 20"/></svg><span data-i18n="seg.n5">Salões e estética</span></div>
+    <div class="niche" data-reveal><svg viewBox="0 0 24 24"><path d="M14.4 14.4 9.6 9.6"/><path d="M18.657 21.485a2 2 0 1 1-2.829-2.828l-1.767 1.768a2 2 0 1 1-2.829-2.829l6.364-6.364a2 2 0 1 1 2.829 2.829l-1.768 1.767a2 2 0 1 1 2.828 2.829z"/><path d="m21.5 21.5-1.4-1.4"/><path d="M3.9 3.9 2.5 2.5"/><path d="M6.404 12.768a2 2 0 1 1-2.829-2.829l1.768-1.767a2 2 0 1 1-2.828-2.829l2.828-2.828a2 2 0 1 1 2.829 2.828l1.767-1.768a2 2 0 1 1 2.829 2.829z"/></svg><span data-i18n="seg.n6">Academias e personal</span></div>
+    <div class="niche" data-reveal><svg viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg><span data-i18n="seg.n7">Prestadores de serviço</span></div>
+    <div class="niche" data-reveal><svg viewBox="0 0 24 24"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><span data-i18n="seg.n8">Imobiliárias e corretores</span></div>
+    <div class="niche" data-reveal><svg viewBox="0 0 24 24"><path d="M10 9h4"/><path d="M12 7v5"/><path d="M14 22v-4a2 2 0 0 0-4 0v4"/><path d="M18 22V5.618a1 1 0 0 0-.553-.894l-4.553-2.277a2 2 0 0 0-1.788 0L6.553 4.724A1 1 0 0 0 6 5.618V22"/><path d="m18 7 3.447 1.724a1 1 0 0 1 .553.894V20a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9.618a1 1 0 0 1 .553-.894L6 7"/></svg><span data-i18n="seg.n9">Igrejas e ONGs</span></div>
+    <div class="niche" data-reveal><svg viewBox="0 0 24 24"><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/><rect width="20" height="14" x="2" y="6" rx="2"/></svg><span data-i18n="seg.n10">Profissionais liberais</span></div>
+   </div>
+
+   <p class="lead center" data-reveal data-i18n="seg.lead">Se você tem um negócio e quer ser encontrado no Google, passar credibilidade e receber contatos pelo WhatsApp, a <strong>hartz.lab</strong> é para você.</p>
+  </div>
+ </section>
+
+ <!-- ================= TRABALHOS ================= -->
+ <section class="sec" id="trabalhos">
+  <div class="wrap">
+   <div class="sec-head left split-head" data-reveal>
+    <div>
+     <span class="tag" data-i18n="nav.work">Trabalhos</span>
+     <h2 class="h2 xl" data-i18n="work.title">Projetos que <em>vendem.</em></h2>
+    </div>
+    <p class="lead" data-i18n="work.lead">De e-commerces de alta conversão a plataformas digitais sob medida. Tudo em código limpo, rápido e pensado para gerar resultado.</p>
+   </div>
+
+   <a class="work work-feature" href="https://bgparfums.com.br/" target="_blank" rel="noopener" data-reveal data-tilt>
+    <div class="work-media">
+     <div class="browser">
+      <div class="browser-bar"><i></i><i></i><i></i><span>bgparfums.com.br</span></div>
+      <div class="art"><img src="assets/img/bgparfums.webp" width="1400" height="699" loading="lazy" decoding="async" data-i18n-attr="alt:alt.bg" alt="Preview do e-commerce BG Parfums" onerror="this.remove()"></div>
+     </div>
+    </div>
+    <div class="work-info">
+     <span class="kicker">E-commerce · BG Parfums · 2026</span>
+     <h3 data-i18n="work.bgTitle">Vitrine digital completa para perfumaria e vendas online.</h3>
+     <p data-i18n="work.bgText">Projetamos e desenvolvemos o e-commerce da BG Parfums com visual sofisticado, navegação intuitiva no celular e foco total em transformar visitantes em clientes.</p>
+     <div class="work-foot">
+      <span class="metric"><i></i> <span data-i18n="work.bgMetric">Catálogo responsivo e atendimento direto</span></span>
+      <span class="work-link"><span data-i18n="work.view">Ver projeto</span> <b><svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></b></span>
+     </div>
+    </div>
+   </a>
+
+   <div class="work-grid">
+    <a class="work work-card" href="https://arboria-ai.vercel.app/" target="_blank" rel="noopener" data-reveal data-tilt>
+     <div class="work-media">
+      <div class="browser">
+       <div class="browser-bar"><i></i><i></i><i></i><span>arboria-ai.vercel.app</span></div>
+       <div class="art"><img src="assets/img/arboria.webp" width="1400" height="697" loading="lazy" decoding="async" data-i18n-attr="alt:alt.arb" alt="Preview da plataforma Arbor.IA" onerror="this.remove()"></div>
+      </div>
+     </div>
+     <div class="work-info">
+      <div class="work-top">
+       <span class="kicker" data-i18n="work.arbKicker">Plataforma web · Arbor.IA · 2026</span>
+       <span class="work-link"><span data-i18n="work.view">Ver projeto</span> <b><svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></b></span>
+      </div>
+      <h3 data-i18n="work.arbTitle">Interface interativa com foco em clareza e impacto visual.</h3>
+      <p data-i18n="work.arbText">Landing page estruturada com design moderno, carregamento instantâneo e apresentação objetiva de dados e soluções. Além disso, o Arbor.IA foi projeto destaque da turma de acordo com os professores!</p>
+     </div>
+    </a>
+
+    <a class="work work-cta" href="#planos" data-reveal>
+     <span class="work-cta-glow" aria-hidden="true"></span>
+     <span class="kicker" data-i18n="work.ctaKicker">Chegou a sua vez!</span>
+     <h3 data-i18n="work.ctaTitle">O próximo projeto de destaque pode ser o do <em>seu negócio.</em></h3>
+     <p data-i18n="work.ctaText">Comece com adesão única de R$ 80 e tenha um site profissional sob medida com suporte direto no WhatsApp.</p>
+     <span class="btn btn-red"><span class="btn-txt" data-i18n="cta.seePlans">Conhecer os planos</span><span class="btn-ico"><svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
+    </a>
+   </div>
+  </div>
+ </section>
+
+ <!-- ================= PROCESSO ================= -->
+ <section class="sec sec-soft" id="processo">
+  <div class="wrap">
+   <div class="sec-head" data-reveal>
+    <span class="tag" data-i18n="proc.tag">Como funciona</span>
+    <h2 class="h2" data-i18n="proc.title">Do primeiro “oi” ao site no ar em <em>4 passos</em></h2>
+   </div>
+
+   <div class="steps">
+    <div class="steps-line" aria-hidden="true"><span></span></div>
+    <article class="step" data-reveal>
+     <span class="step-n" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg></span>
+     <h3 data-i18n="proc.s1">Conversa</h3>
+     <p data-i18n="proc.s1t">Você conta sobre o seu negócio e o que deseja vender. Sem formulário chato, sem termos técnicos.</p>
+    </article>
+    <article class="step" data-reveal>
+     <span class="step-n" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/><path d="M12 10v6"/><path d="m9 13 3-3 3 3"/></svg></span>
+     <h3 data-i18n="proc.s2">Materiais</h3>
+     <p data-i18n="proc.s2t">Você envia o básico: logo, fotos, serviços e contatos. Os textos estratégicos ficam com a gente.</p>
+    </article>
+    <article class="step" data-reveal>
+     <span class="step-n" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m16 18 6-6-6-6"/><path d="m8 6-6 6 6 6"/></svg></span>
+     <h3 data-i18n="proc.s3">Criação</h3>
+     <p data-i18n="proc.s3t">Entregamos a primeira versão completa do seu site em até <strong>7 dias úteis</strong>, sob medida.</p>
+    </article>
+    <article class="step" data-reveal>
+     <span class="step-n" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/></svg></span>
+     <h3 data-i18n="proc.s4">No ar &amp; cuidado</h3>
+     <p data-i18n="proc.s4t">Hospedagem, SSL, suporte no WhatsApp e alterações mensais. Seu site sempre atualizado.</p>
+    </article>
+   </div>
+  </div>
+ </section>
+
+ <!-- ================= PLANOS ================= -->
+ <section class="sec sec-dark" id="planos">
+  <div class="wrap">
+   <div class="sec-head" data-reveal>
+    <span class="tag" data-i18n="nav.plans">Planos</span>
+    <h2 class="h2" data-i18n="plans.title">Escolha a estrutura ideal para o <em>momento</em> do seu negócio</h2>
+    <p class="lead" data-i18n="plans.lead">Todos os planos contam com <strong>adesão única de R$ 80</strong> para criação sob medida e publicação.</p>
+   </div>
+
+   <div class="plans">
+    <article class="plan" data-reveal data-spot>
+     <span class="plan-tag" data-i18n="plans.t1">Para começar</span>
+     <h3 data-i18n="plans.n1">Plano Base</h3>
+     <div class="price"><span class="cur">R$</span><span class="val" data-count="49">49</span><span class="per" data-i18n="plans.mo">/mês</span></div>
+     <span class="fee" data-i18n="plans.fee">+ R$ 80 adesão (taxa única)</span>
+     <ul class="feats">
+      <li data-i18n="f.site1"><strong>Site profissional sob medida</strong> (até 2 páginas, criado do jeito que o seu negócio precisa)</li>
+      <li data-i18n="f.wa"><strong>Atendimento direto via WhatsApp</strong> (com mensagem pronta para facilitar pedidos e agendamentos)</li>
+      <li data-i18n="f.host"><strong>Hospedagem rápida e segurança (SSL)</strong> inclusas — seu site no ar sem dor de cabeça</li>
+      <li data-i18n="f.support"><strong>Suporte direto no WhatsApp</strong> sempre que precisar de ajuda</li>
+      <li data-i18n="f.ch1"><strong>1 alteração simples por mês</strong> (troca de textos, preços ou fotos)</li>
+     </ul>
+     <a class="btn btn-line" href="#contato"><span class="btn-txt" data-i18n="plans.b1">Começar com o Base</span><span class="btn-ico"><svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+    </article>
+
+    <article class="plan plan-hot" data-reveal data-spot>
+     <span class="plan-badge"><i>★</i> <span data-i18n="plans.badge">Mais escolhido</span></span>
+     <span class="plan-tag" data-i18n="plans.t2">Crescimento local</span>
+     <h3 data-i18n="plans.n2">Plano Essencial</h3>
+     <div class="price"><span class="cur">R$</span><span class="val" data-count="89">89</span><span class="per" data-i18n="plans.mo">/mês</span></div>
+     <span class="fee" data-i18n="plans.fee">+ R$ 80 adesão (taxa única)</span>
+     <ul class="feats">
+      <li data-i18n="f.site2"><strong>Site profissional sob medida</strong> (até 5 páginas, para organizar melhor serviços, catálogo, galeria ou links)</li>
+      <li data-i18n="f.maps"><strong>Posicionamento e otimização no Google Maps</strong> (seja encontrado por quem busca o seu serviço na região)</li>
+      <li data-i18n="f.wa"><strong>Atendimento direto via WhatsApp</strong> (com mensagem pronta para facilitar pedidos e agendamentos)</li>
+      <li data-i18n="f.host"><strong>Hospedagem rápida e segurança (SSL)</strong> inclusas — seu site no ar sem dor de cabeça</li>
+      <li data-i18n="f.support"><strong>Suporte direto no WhatsApp</strong> sempre que precisar de ajuda</li>
+      <li data-i18n="f.ch2"><strong>Até 3 alterações completas por mês</strong> (novas seções, páginas extras, troca de visual, cores, fontes ou fotos)</li>
+     </ul>
+     <a class="btn btn-red" href="#contato" data-magnetic><span class="btn-txt" data-i18n="plans.b2">Escolher o Essencial</span><span class="btn-ico"><svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+    </article>
+
+    <article class="plan" data-reveal data-spot>
+     <span class="plan-tag" data-i18n="plans.t3">Estrutura completa</span>
+     <h3 data-i18n="plans.n3">Plano Presença</h3>
+     <div class="price"><span class="cur">R$</span><span class="val" data-count="139">139</span><span class="per" data-i18n="plans.mo">/mês</span></div>
+     <span class="fee" data-i18n="plans.fee">+ R$ 80 adesão (taxa única)</span>
+     <ul class="feats">
+      <li data-i18n="f.site3"><strong>Site profissional sob medida</strong> (páginas ilimitadas, incluindo espaço para promoções, campanhas e novidades)</li>
+      <li data-i18n="f.maps"><strong>Posicionamento e otimização no Google Maps</strong> (seja encontrado por quem busca o seu serviço na região)</li>
+      <li data-i18n="f.wa"><strong>Atendimento direto via WhatsApp</strong> (com mensagem pronta para facilitar pedidos e agendamentos)</li>
+      <li data-i18n="f.host"><strong>Hospedagem rápida e segurança (SSL)</strong> inclusas — seu site no ar sem dor de cabeça</li>
+      <li data-i18n="f.support"><strong>Suporte direto no WhatsApp</strong> sempre que precisar de ajuda</li>
+      <li data-i18n="f.ch3"><strong>Até 6 alterações completas por mês</strong> (criação de novas páginas, campanhas sazonais, mudanças de visual, textos e fotos)</li>
+     </ul>
+     <a class="btn btn-line" href="#contato"><span class="btn-txt" data-i18n="plans.b3">Escolher o Presença</span><span class="btn-ico"><svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+    </article>
+   </div>
+  </div>
+ </section>
+
+ <!-- ================= SOBRE ================= -->
+ <section class="sec" id="sobre">
+  <div class="wrap">
+   <div class="pillars" data-i18n-attr="aria-label:about.pillars" aria-label="Design, Código, Ofício">
+    <span class="pillar" data-reveal>Design</span>
+    <span class="pillar-sep" data-reveal>✦</span>
+    <span class="pillar" data-reveal data-i18n="band.code">Código</span>
+    <span class="pillar-sep" data-reveal>✦</span>
+    <span class="pillar" data-reveal data-i18n="band.craft">Ofício</span>
+   </div>
+
+   <div class="about">
+    <div class="about-scene" data-reveal data-parallax>
+     <div class="layer" data-depth="8"><span class="arch"></span></div>
+     <div class="layer" data-depth="16"><span class="dots"></span></div>
+     <div class="layer" data-depth="12"><span class="blob blob-a"></span><span class="blob blob-b"></span></div>
+     <div class="layer layer-doll" data-depth="4"><img class="doll" src="assets/img/persona.webp" width="726" height="1300" loading="lazy" decoding="async" data-i18n-attr="alt:alt.persona" alt="Personagem da hartz.lab acenando"></div>
+     <div class="layer" data-depth="26"><span class="balloon balloon-b" data-i18n="scene.hello">class="Olá!"</span></div>
+     <div class="layer" data-depth="-18"><span class="chip chip-c" data-i18n="scene.mission">{missao: "converter"}</span></div>
+     <div class="layer" data-depth="20"><span class="chip chip-d" data-i18n="scene.unique">&lt;Design único/&gt;</span></div>
+    </div>
+
+    <div class="about-text">
+     <span class="tag" data-i18n="nav.about">Sobre</span>
+     <p class="scrub" data-scrub data-i18n="about.text">A <span class="neon">hartz.lab</span> nasceu da obsessão por engenharia web de alto nível e estética impecável. Não criamos apenas páginas na internet; nós projetamos experiências digitais estruturadas com código limpo, performance extrema e design voltado para conversão.</p>
+    </div>
+   </div>
+  </div>
+ </section>
+
+ <!-- ================= FAQ ================= -->
+ <section class="sec sec-soft" id="duvidas">
+  <div class="wrap faq-wrap">
+   <div class="sec-head left faq-head" data-reveal>
+    <span class="tag" data-i18n="faq.tag">Tire suas dúvidas</span>
+    <h2 class="h2" data-i18n="faq.title">Perguntas <em>frequentes</em></h2>
+    <p class="lead" data-i18n="faq.lead">Não achou o que procurava? Manda uma mensagem — quem responde é gente de verdade.</p>
+    <a class="btn btn-ink" href="#planos" data-magnetic><span class="btn-txt" data-i18n="cta.seePlans">Conhecer os planos</span><span class="btn-ico"><svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+   </div>
+
+   <div class="faq">
+    <details class="faq-item" open data-reveal>
+     <summary><span data-i18n="faq.q1">Em quanto tempo meu site fica pronto?</span><i aria-hidden="true"></i></summary>
+     <div class="faq-body"><p data-i18n="faq.a1">Após o envio das informações básicas do seu negócio (logo, fotos, serviços e contatos), entregamos a primeira versão completa do seu site em até <strong>7 dias úteis</strong>.</p></div>
+    </details>
+    <details class="faq-item" data-reveal>
+     <summary><span data-i18n="faq.q2">O que está incluso na adesão e na assinatura mensal?</span><i aria-hidden="true"></i></summary>
+     <div class="faq-body"><p data-i18n="faq.a2">Com uma <strong>taxa única de adesão de R$ 80</strong>, criamos seu site profissional sob medida. Na mensalidade (a partir de R$ 49/mês), já estão inclusos hospedagem rápida, segurança SSL, suporte direto no WhatsApp e alterações mensais conforme o plano escolhido.</p></div>
+    </details>
+    <details class="faq-item" data-reveal>
+     <summary><span data-i18n="faq.q3">Preciso entender de programação ou design?</span><i aria-hidden="true"></i></summary>
+     <div class="faq-body"><p data-i18n="faq.a3">Zero. Você só nos conta sobre o seu negócio e o que deseja vender; nossa equipe cuida de toda a estrutura, textos estratégicos, design e publicação.</p></div>
+    </details>
+    <details class="faq-item" data-reveal>
+     <summary><span data-i18n="faq.q4">E se eu precisar alterar preços, fotos ou textos depois?</span><i aria-hidden="true"></i></summary>
+     <div class="faq-body"><p data-i18n="faq.a4">Basta mandar uma mensagem no nosso WhatsApp com o que deseja atualizar. Todos os planos incluem alterações mensais (1 simples no Base, até 3 completas no Essencial e até 6 completas no Presença).</p></div>
+    </details>
+    <details class="faq-item" data-reveal>
+     <summary><span data-i18n="faq.q5">O domínio (www.suaempresa.com.br) já é meu?</span><i aria-hidden="true"></i></summary>
+     <div class="faq-body"><p data-i18n="faq.a5">Sim. Se você já tiver um domínio registrado, nós conectamos ao novo site. Caso ainda não tenha, auxiliamos no registro em seu próprio CPF ou CNPJ para que a marca seja sempre sua.</p></div>
+    </details>
+    <details class="faq-item" data-reveal>
+     <summary><span data-i18n="faq.q6">Como funciona o suporte se surgir qualquer dúvida?</span><i aria-hidden="true"></i></summary>
+     <div class="faq-body"><p data-i18n="faq.a6">Nada de robôs ou chamados que demoram dias. Você fala diretamente com a nossa equipe pelo WhatsApp para resolver qualquer questão rapidamente.</p></div>
+    </details>
+   </div>
+  </div>
+ </section>
+
+ <!-- ================= CONTATO ================= -->
+ <section class="contact" id="contato">
+  <div class="contact-marquee" aria-hidden="true">
+   <div class="band-track" data-marquee="1"><span data-i18n="contact.marquee">Bora fechar?</span><i>✦</i><span data-i18n="contact.marquee">Bora fechar?</span><i>✦</i><span data-i18n="contact.marquee">Bora fechar?</span><i>✦</i></div>
+  </div>
+
+  <div class="wrap contact-inner">
+   <div class="contact-text">
+    <span class="tag tag-light" data-i18n="nav.contact">Contato</span>
+    <h2 class="contact-title" data-reveal data-i18n="contact.title">Entre em contato e tire seu site do <em>papel.</em></h2>
+    <p data-reveal data-i18n="contact.text">Conta pra gente sobre o seu negócio. A gente responde rápido — e sem robôs.</p>
+
+    <div class="contact-actions" data-reveal>
+     <a class="btn btn-white btn-lg" href="mailto:hartzlab.digital@gmail.com" data-magnetic>
+      <span class="btn-txt" data-i18n="contact.email">Mandar um e-mail</span><span class="btn-ico"><svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+     </a>
+     <a class="btn btn-outline-light btn-lg" href="https://www.instagram.com/hartz.lab/" target="_blank" rel="noopener noreferrer" data-magnetic>
+      <span class="btn-txt">@hartz.lab</span><span class="btn-ico"><svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+     </a>
+    </div>
+
+    <dl class="contact-list" data-reveal>
+     <div><dt data-i18n="contact.emailLabel">E-mail</dt><dd><button type="button" class="copy" data-copy="hartzlab.digital@gmail.com">hartzlab.digital@gmail.com <span class="copy-tip" data-i18n="contact.copy">copiar</span></button></dd></div>
+     <div><dt>Instagram</dt><dd><a href="https://www.instagram.com/hartz.lab/" target="_blank" rel="noopener noreferrer">hartz.lab</a></dd></div>
+    </dl>
+   </div>
+
+   <div class="contact-scene" data-reveal data-parallax>
+    <div class="layer" data-depth="8"><span class="contact-disc"></span></div>
+    <div class="layer layer-doll" data-depth="4"><img class="doll" src="assets/img/contato.webp" width="1400" height="1045" loading="lazy" decoding="async" data-i18n-attr="alt:alt.team" alt="Equipe da hartz.lab cumprimentando"></div>
+    <div class="layer" data-depth="24"><span class="chip chip-e">{status: "online"}</span></div>
+    <div class="layer" data-depth="-18"><span class="chip chip-f" data-i18n="scene.talk">&lt;Fale com a gente/&gt;</span></div>
+   </div>
+  </div>
+ </section>
+</main>
+
+<footer class="footer">
+ <div class="wrap footer-inner">
+  <a class="logo" href="#home" data-i18n-attr="aria-label:a11y.home" aria-label="hartz.lab — início">
+   <img src="assets/img/logo.webp" width="96" height="96" alt="">
+   <span>hartz<i>.</i>lab</span>
+  </a>
+  <nav class="footer-nav" data-i18n-attr="aria-label:a11y.footerNav" aria-label="Rodapé">
+   <a href="#trabalhos" data-i18n="nav.work">Trabalhos</a>
+   <a href="#planos" data-i18n="nav.plans">Planos</a>
+   <a href="#sobre" data-i18n="nav.about">Sobre</a>
+   <a href="#contato" data-i18n="nav.contact">Contato</a>
+  </nav>
+  <span class="footer-copy" data-i18n="footer.copy">© 2026 hartz.lab — Todos os direitos reservados</span>
+  <a class="totop" href="#home" data-i18n-attr="aria-label:a11y.top" aria-label="Voltar ao topo"><svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></a>
+ </div>
+</footer>
+
+<script src="i18n.js" defer></script>
+<script src="script.js" defer></script>
+</body>
+</html>

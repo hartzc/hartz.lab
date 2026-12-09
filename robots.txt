@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://hartzlab.vercel.app/sitemap.xml
